@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murmur Voice — Transcription vocale locale pour Mac</title>
+    <meta name="description" content="Transcrivez automatiquement vos messages vocaux WhatsApp et iMessage sur votre Mac, 100 % localement avec Whisper.">
+    <style>
+        :root {
+            --accent: #44d99c;
+            --accent-2: #2BB5D9;
+            --bg: #0c0f14;
+            --card: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: rgba(255, 255, 255, 0.92);
+            --text-2: rgba(255, 255, 255, 0.6);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 27px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2), #2868c8);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 60px rgba(68, 217, 156, 0.3);
+        }
+        .logo svg { width: 70%; height: 70%; }
+        h1 {
+            font-size: 56px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff, rgba(255,255,255,0.7));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+        }
+        .tagline {
+            font-size: 22px;
+            color: var(--text-2);
+            font-weight: 400;
+        }
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 40px;
+            font-size: 15px;
+        }
+        .nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .nav a:hover { text-decoration: underline; }
+        section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(20px);
+        }
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--text);
+        }
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+        p { margin-bottom: 16px; color: var(--text-2); }
+        p strong, li strong { color: var(--text); }
+        ul { margin-bottom: 16px; padding-left: 24px; }
+        li { color: var(--text-2); margin-bottom: 8px; }
+        code {
+            background: rgba(255,255,255,0.08);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.92em;
+            font-family: "SF Mono", "Menlo", monospace;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            color: var(--text-2);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+        }
+        a { color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="40" width="4" height="20" rx="2" fill="white" opacity="0.95"/>
+                    <rect x="28" y="32" width="4" height="36" rx="2" fill="white" opacity="0.95"/>
+                    <rect x="36" y="26" width="4" height="48" rx="2" fill="white" opacity="0.95"/>
+                    <rect x="44" y="22" width="4" height="56" rx="2" fill="white" opacity="0.95"/>
+                    <rect x="56" y="38" width="24" height="4" rx="2" fill="white" opacity="0.85"/>
+                    <rect x="56" y="48" width="20" height="4" rx="2" fill="white" opacity="0.85"/>
+                    <rect x="56" y="58" width="16" height="4" rx="2" fill="white" opacity="0.85"/>
+                </svg>
+            </div>
+            <h1>Murmur Voice</h1>
+            <p class="tagline">Transcription vocale locale pour Mac</p>
+            <nav class="nav">
+                <a href="#privacy">Confidentialité</a>
+                <a href="#support">Support</a>
+                <a href="#terms">Conditions</a>
+            </nav>
+        </header>
+
+        <section id="privacy">
+            <h2>Politique de confidentialité</h2>
+            <p>Dernière mise à jour : 26 mai 2026</p>
+
+            <h3>Notre engagement</h3>
+            <p>Murmur Voice est conçu autour d'un principe simple : <strong>vos données ne quittent jamais votre Mac.</strong> Toute la transcription s'exécute localement via le modèle Whisper d'OpenAI, sur votre processeur Apple Silicon.</p>
+
+            <h3>Données que nous NE collectons PAS</h3>
+            <ul>
+                <li>Nous ne collectons aucune information personnelle vous identifiant</li>
+                <li>Nous n'envoyons aucune note vocale, transcription, ou contenu de message à un serveur</li>
+                <li>Nous n'utilisons aucun service d'analytique ou de tracking</li>
+                <li>Nous ne créons aucun compte utilisateur</li>
+                <li>Nous ne stockons rien sur nos serveurs (nous n'avons pas de serveurs)</li>
+            </ul>
+
+            <h3>Accès aux données locales</h3>
+            <p>Avec votre autorisation explicite, Murmur Voice accède aux dossiers suivants sur votre Mac pour son fonctionnement :</p>
+            <ul>
+                <li><strong>Dossier WhatsApp</strong> (<code>~/Library/Group Containers/group.net.whatsapp.WhatsApp.shared</code>) : lecture seule des fichiers <code>.opus</code> et de la base <code>ChatStorage.sqlite</code> pour identifier les expéditeurs</li>
+                <li><strong>Dossier iMessage</strong> (<code>~/Library/Messages</code>) — optionnel : lecture seule des notes vocales et de <code>chat.db</code></li>
+                <li><strong>Carnet d'adresses macOS</strong> — optionnel : pour afficher le nom du contact à la place du numéro de téléphone</li>
+                <li><strong>Microphone</strong> — optionnel : uniquement pendant la dictée vocale ou le mode réunion</li>
+                <li><strong>Rappels macOS</strong> — optionnel : pour ajouter les tâches extraites par l'IA</li>
+            </ul>
+            <p>Toutes ces autorisations peuvent être révoquées à tout moment dans Réglages → Confidentialité et sécurité.</p>
+
+            <h3>Service tiers : Gemini (optionnel)</h3>
+            <p>Si vous activez la fonctionnalité « Amélioration IA » dans les Préférences, Murmur Voice envoie votre transcription Whisper à l'API Google Gemini avec <strong>votre propre clé API personnelle</strong>. Cette clé est stockée chiffrée dans le Trousseau macOS et n'est jamais transmise à VoxNotes ou ses développeurs. Vous pouvez consulter la politique de confidentialité de Google sur <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+
+            <h3>Achats In-App</h3>
+            <p>Les achats sont traités exclusivement par Apple via StoreKit. Nous n'avons accès à aucune information de paiement. Consultez la politique d'Apple sur <a href="https://www.apple.com/legal/privacy">apple.com/legal/privacy</a>.</p>
+
+            <h3>Modifications</h3>
+            <p>Toute modification de cette politique sera notifiée dans l'app via une mise à jour. Continuer à utiliser Murmur Voice après une modification constitue votre acceptation des nouveaux termes.</p>
+
+            <h3>Contact</h3>
+            <p>Questions ? <a href="mailto:hello@murmurvoice.app">hello@murmurvoice.app</a></p>
+        </section>
+
+        <section id="support">
+            <h2>Support</h2>
+
+            <h3>Questions fréquentes</h3>
+
+            <p><strong>Comment activer la détection des messages WhatsApp ?</strong></p>
+            <p>Au premier lancement, cliquez sur « Autoriser le dossier WhatsApp » dans l'écran d'accueil. macOS vous demandera de confirmer l'accès au dossier <code>group.net.whatsapp.WhatsApp.shared</code>. Une seule autorisation suffit pour toujours.</p>
+
+            <p><strong>Pourquoi mon premier modèle prend-il du temps à charger ?</strong></p>
+            <p>Au premier lancement, Murmur Voice télécharge le modèle Whisper (entre 150 Mo et 3 Go selon votre choix) et le compile en Core ML pour votre Mac. C'est une opération unique : les lancements suivants sont instantanés.</p>
+
+            <p><strong>Comment passer à Pro ?</strong></p>
+            <p>Cliquez sur « Passer à Pro » dans la barre d'outils, ou allez dans Préférences → Achats. Trois options : à vie (14,99 €), mensuel (2,99 €), annuel (19,99 €). 7 jours d'essai gratuit sur les abonnements.</p>
+
+            <p><strong>Mes notes vocales ne sont pas détectées</strong></p>
+            <p>Vérifiez que vous avez autorisé l'accès au dossier WhatsApp (Préférences → Général). Si le problème persiste, écrivez-nous à <a href="mailto:hello@murmurvoice.app">hello@murmurvoice.app</a> avec votre version macOS et celle de WhatsApp.</p>
+
+            <p><strong>L'amélioration Gemini ne fonctionne pas</strong></p>
+            <p>Vérifiez que vous avez bien collé votre clé API Gemini dans Préférences → IA. Vous pouvez obtenir une clé gratuite sur <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>.</p>
+
+            <h3>Restauration des achats</h3>
+            <p>Si vous avez acheté Pro et que vous ne le voyez plus, allez dans Préférences → Achats → Restaurer les achats. Ou cliquez sur « Restaurer » dans la paywall.</p>
+
+            <h3>Nous contacter</h3>
+            <p>Pour toute question, bug, ou suggestion :</p>
+            <p>📧 <a href="mailto:hello@murmurvoice.app">hello@murmurvoice.app</a></p>
+            <p>Nous répondons généralement sous 48h.</p>
+        </section>
+
+        <section id="terms">
+            <h2>Conditions d'utilisation</h2>
+            <p>L'utilisation de Murmur Voice est régie par le Contrat Utilisateur Standard de l'App Store : <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">apple.com/legal/internet-services/itunes/dev/stdeula</a></p>
+            <p>Murmur Voice est fourni « tel quel », sans aucune garantie expresse ou implicite. Les développeurs ne sont pas responsables des éventuelles pertes de données. Faites toujours une sauvegarde.</p>
+        </section>
+    </div>
+
+    <footer>
+        © 2026 Axio. Tous droits réservés. · <a href="#privacy">Confidentialité</a> · <a href="#support">Support</a> · <a href="mailto:hello@murmurvoice.app">Contact</a>
+    </footer>
+</body>
+</html>
